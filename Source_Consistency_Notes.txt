@@ -1,0 +1,35 @@
+SOURCE-DATA CONSISTENCY NOTES — upstream information only.
+The raw fields described below are NOT included in the prepared-analysis DTA.
+The following checks were performed on the previous reduced source panel.
+
+Source consistency notes
+
+The reduced dataset retains the original values, including discrepancies. These checks do not establish the causes of inconsistencies and do not change the reported estimation samples.
+
+Current assets exceeded total assets in 7,643 of 119,690 source observations; 6,104 occurred in the 95,752-row baseline sample.
+Current assets and current liabilities were included in the earlier source panel for this check; neither raw field is included in the prepared-analysis DTA. Liquidity is used to define the S13 sample, not as a main regression control.
+
+Direct comparison of pre-existing inputs with simple source formulas (relative tolerance 1e-6, absolute tolerance 1e-9; missing pairs treated as equal):
+Field | candidate calculation | rows matching | rows not matching
+cash_dividend_amt | abs(wc04551) | 119,690 | 0
+staff_cost_amt | abs(wc01084) | 119,690 | 0
+rd_expense_amt | wc01201 | 119,690 | 0
+dividend_assets | abs(wc04551)/wc02999 | 115,896 | 3,794
+payroll_assets | abs(wc01084)/wc02999 | 118,103 | 1,587
+rdiassets_final | wc01201/wc02999 | 96,985 | 22,705
+rdisales_final | wc01201/wc01001 | 98,769 | 20,921
+firm_size | ln(wc02999) | 119,690 | 0
+leverage | wc03255/wc02999 | 111,235 | 8,455
+profitability | wc08326 | 60,181 | 59,509
+agency_cost_proxy | abs(wc01101)/wc01001 | 55,145 | 64,545
+asset_tangibility | wc02501/wc02999 | 38 | 119,652
+asset_tangibility | wc02301/wc02999 | 89,181 | 30,509
+casholding | wc02001/wc02999 | 16,469 | 103,221
+casholding | (wc02003+wc02008)/wc02999 | 76,792 | 42,898
+liquidity | wc02201/wc03101 | 112,528 | 7,162
+board_size | cgbsdp060 | 119,690 | 0
+audit_committee | ecsldp005 | 119,690 | 0
+
+The macro indicators match the retained source inflation threshold (4.84488%), negative GDP growth, and their joint occurrence for every row.
+The simple-formula comparison is a diagnostic, not an assertion that any candidate formula is the original vendor definition. Differences can reflect pre-existing adjustments, source definitions, rounding, scale differences or errors; their causes require verification. Main and supplementary scripts preserve original input measures. Decomposition and stable relative scale checks use the reported amount and asset measures as in the original study.
+The accounting consistency issue and measurement differences require verification and appropriate disclosure. The source-panel observations and retained values were not altered during reduction; the supplied prepared-analysis DTA does not include raw source fields.
